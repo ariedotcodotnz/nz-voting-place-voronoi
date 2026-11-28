@@ -19,8 +19,22 @@ const H = 168;
 const M = { t: 10, r: 10, b: 22, l: 34 };
 
 /** Party-vote share at one physical location across elections. Elections
- *  without a polling place here are shown as gaps, never interpolated. */
-export function HistoryChart({ manifest, points, current, initialParties }: { manifest: Manifest; points: HistoryPoint[]; current: number; initialParties: PartyId[] }) {
+ *  without a polling place here are shown as gaps, never interpolated.
+ *  With `onSelectYear`, clicking a year's column shows that election (the
+ *  timeline remains the keyboard route to the same thing). */
+export function HistoryChart({
+  manifest,
+  points,
+  current,
+  initialParties,
+  onSelectYear,
+}: {
+  manifest: Manifest;
+  points: HistoryPoint[];
+  current: number;
+  initialParties: PartyId[];
+  onSelectYear?: (year: number) => void;
+}) {
   const [enabled, setEnabled] = useState<Set<PartyId>>(() => new Set(initialParties));
   const [hoverYear, setHoverYear] = useState<number | null>(null);
   const candidates = useMemo(() => {
@@ -53,7 +67,17 @@ export function HistoryChart({ manifest, points, current, initialParties }: { ma
             <text x={x(p.year)} y={H - 6} textAnchor="middle" className={cn("num text-[10px]", p.year === current ? "fill-ink font-semibold" : "fill-ink-3")}>
               {p.year}
             </text>
-            <rect x={(x(p.year) ?? 0) - x.step() / 2} y={0} width={x.step()} height={H} fill="transparent" onMouseEnter={() => setHoverYear(p.year)} />
+            <rect
+              x={(x(p.year) ?? 0) - x.step() / 2}
+              y={0}
+              width={x.step()}
+              height={H}
+              fill="transparent"
+              data-history-year={p.year}
+              className={cn(onSelectYear && p.year !== current && "cursor-pointer")}
+              onMouseEnter={() => setHoverYear(p.year)}
+              onClick={onSelectYear && p.year !== current ? () => onSelectYear(p.year) : undefined}
+            />
           </g>
         ))}
         {[...enabled].map((pid) => {
@@ -91,7 +115,9 @@ export function HistoryChart({ manifest, points, current, initialParties }: { ma
             </p>
           )
         ) : (
-          <p className="text-ink-3">Shaded years had no polling place here. Hollow points mark uncertain location matches.</p>
+          <p className="text-ink-3">
+            {onSelectYear && "Choose a year to show that election on the map. "}Shaded years had no polling place here. Hollow points mark uncertain location matches.
+          </p>
         )}
       </div>
       <div className="mt-1.5 flex flex-wrap gap-1" role="group" aria-label="Parties shown in the chart">

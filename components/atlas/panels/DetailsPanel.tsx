@@ -79,6 +79,10 @@ export function DetailsPanel({ manifest }: { manifest: Manifest }) {
   if (!selected) return null;
 
   const close = () => select(null);
+  const showYear = (y: number) => {
+    useAtlas.getState().set({ year: y, playing: false });
+    trackEvent("history_year_selected");
+  };
   // null when advance votes were not reported by voting place this year.
   const vt = yd ? resolveVoteType(yd, voteType) : null;
   const row = yd && i !== undefined && vt ? siteRow(yd, i, vt) : null;
@@ -213,7 +217,7 @@ export function DetailsPanel({ manifest }: { manifest: Manifest }) {
         )}
         {history && (
           <Section title={historyKind === "candidate" ? "Electorate vote share at this location, by candidates' party" : "Party vote share at this location"}>
-            <HistoryChart key={`${selected}-${topParties.length > 0}`} manifest={manifest} points={history} current={year ?? 0} initialParties={topParties} />
+            <HistoryChart key={`${selected}-${topParties.length > 0}`} manifest={manifest} points={history} current={year ?? 0} initialParties={topParties} onSelectYear={showYear} />
             {voteType === "advance" && <p className="mt-1.5 text-[11.5px] text-ink-3">Advance votes only. Elections before 2017 did not report them by voting place, so they are left out.</p>}
           </Section>
         )}

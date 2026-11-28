@@ -73,6 +73,10 @@ test("selecting a polling place shows results and a history chart", async ({ pag
   await expect(panel.getByRole("img", { name: /Party vote share at this location/ })).toBeVisible();
   // The old-style link moved the selection and position into the fragment.
   await expect(page).toHaveURL(/\?y=2023[^#]*#sel=/);
+  // Choosing a year in the history chart shows that election.
+  await panel.locator('[data-history-year="2020"]').click();
+  await expect(currentYear(page)).toHaveText("2020");
+  await expect(panel).toContainText("2020 party vote");
   await panel.getByRole("button", { name: "Close details" }).click();
   await expect(panel).toBeHidden();
 });

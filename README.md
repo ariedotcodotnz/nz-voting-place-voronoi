@@ -207,7 +207,7 @@ Tools only expose the public data the map already shows, are same-origin only, a
 
 Set `NEXT_PUBLIC_CLARITY_PROJECT_ID` to your Clarity project ID (Clarity → your project → **Settings → Overview**) to turn on [Microsoft Clarity](https://clarity.microsoft.com/). Without it, nothing is loaded. Like the other `NEXT_PUBLIC_` variables it is read at build time, so redeploy after changing it.
 
-- **Recorded:** Clarity's standard heatmaps and session replays, plus custom **tags** for the election, map mode, basemap and boundary method, and custom **events** for mode changes (`mode_*`), timeline playback (`timeline_play`), polling-place selection (`polling_place_selected`), search jumps (`search_*`), opening the method and bloc dialogs (`open_*`) and copying a link (`link_copied`).
+- **Recorded:** Clarity's standard heatmaps and session replays, plus custom **tags** for the election, map mode, basemap and boundary method, and custom **events** for mode changes (`mode_*`), timeline playback (`timeline_play`), polling-place selection (`polling_place_selected`), choosing a year in the details panel's history chart (`history_year_selected`), search jumps (`search_*`), opening the method and bloc dialogs (`open_*`) and copying a link (`link_copied`).
 - **Never recorded:** the search box is masked (`data-clarity-mask`), and no identifiers are sent (Clarity's `identify` API is not used).
 - **Disclosure:** the "Information" dialog gets a Privacy section whenever Clarity is on, as Clarity's terms require.
 - **Consent:** no cookie banner is included. If your Clarity project requires cookie consent (for example for visitors from the EU or UK), add a consent prompt that calls `Clarity.consentV2()`. Until a consent signal is sent, Clarity limits what it stores.
