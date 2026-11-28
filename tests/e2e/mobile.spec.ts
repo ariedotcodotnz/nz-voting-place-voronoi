@@ -5,6 +5,8 @@ test("works on a phone-sized screen", async ({ page }) => {
   await openAtlas(page, "?y=2020");
   await expect(page.getByTestId("timeline")).toBeVisible();
   await expect(currentYear(page)).toHaveText("2020");
+  // Search is on screen without opening the options sheet.
+  await expect(page.getByRole("combobox", { name: "Search the map" })).toBeVisible();
   await page.getByRole("button", { name: "Map options" }).click();
   const sheet = page.getByRole("dialog", { name: "Map options" });
   await expect(sheet).toBeVisible();

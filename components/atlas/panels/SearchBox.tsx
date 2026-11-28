@@ -60,7 +60,7 @@ export function SearchBox({ manifest }: { manifest: Manifest }) {
   };
 
   return (
-    <div ref={wrap} className="relative mt-3">
+    <div ref={wrap} className="relative mt-3 max-sm:mt-2">
       <Command shouldFilter={false} className="overflow-visible rounded-lg border border-rule bg-paper p-0 focus-within:border-ink/40">
         <div className="flex items-center gap-2 px-2.5" onFocus={() => setOpen(true)}>
           <Search className="size-4 shrink-0 text-ink-3" aria-hidden />
@@ -73,7 +73,8 @@ export function SearchBox({ manifest }: { manifest: Manifest }) {
             placeholder="Search places, suburbs, electorates"
             aria-label="Search the map"
             data-clarity-mask="true"
-            className="h-9 w-full bg-transparent text-[13.5px] text-ink outline-none placeholder:text-ink-3"
+            // 16px on phones: iOS Safari zooms the whole page into smaller inputs.
+            className="h-9 w-full text-ellipsis bg-transparent text-[13.5px] text-ink outline-none placeholder:text-ink-3 max-sm:text-[16px]"
           />
         </div>
         {open && query.trim().length >= 2 && (

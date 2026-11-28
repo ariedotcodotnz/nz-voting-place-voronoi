@@ -8,7 +8,6 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { FieldLabel, PartyPicker, Segmented } from "./common";
-import { SearchBox } from "./SearchBox";
 import { Strongholds } from "./Strongholds";
 import { useAtlas, useControls } from "@/lib/atlas/store";
 import { MAP_MODES, type MapMode } from "@/lib/atlas/url";
@@ -353,7 +352,6 @@ export function ControlBar({ manifest }: { manifest: Manifest }) {
               <SheetTitle>Map options</SheetTitle>
             </SheetHeader>
             <div className="flex flex-col gap-5">
-              <SearchBox manifest={manifest} />
               <ModeSwitch compact />
               <VoteKindSwitch manifest={manifest} />
               <ModeOptions manifest={manifest} stacked />

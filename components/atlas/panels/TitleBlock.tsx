@@ -8,6 +8,7 @@ import type { Manifest } from "@/lib/atlas/types";
 
 export function TitleBlock({ manifest }: { manifest: Manifest }) {
   const year = useAtlas((s) => s.year);
+  const selected = useAtlas((s) => s.selected);
   const set = useAtlas((s) => s.set);
   const el = manifest.elections.find((e) => e.year === year);
   return (
@@ -32,9 +33,10 @@ export function TitleBlock({ manifest }: { manifest: Manifest }) {
       <p className="mt-2 text-[12.5px] leading-snug text-ink-3 max-sm:hidden">
         Votes counted at each polling place, drawn over estimated catchments. Shapes show where a polling place is nearest, not where its voters live.
       </p>
-      <div className="max-sm:hidden">
-        <SearchBox manifest={manifest} />
-      </div>
+      {/* Phone visitors rarely opened a polling place (Clarity), and search
+          used to be inside the Options sheet, so both are offered up front. */}
+      {!selected && <p className="mt-1.5 text-[12.5px] leading-snug text-ink-3 sm:hidden">Tap an area to see how it voted.</p>}
+      <SearchBox manifest={manifest} />
     </header>
   );
 }
