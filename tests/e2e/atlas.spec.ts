@@ -71,6 +71,8 @@ test("selecting a polling place shows results and a history chart", async ({ pag
   await expect(panel).toContainText("2023 party vote");
   await expect(panel.getByRole("table").first()).toBeVisible();
   await expect(panel.getByRole("img", { name: /Party vote share at this location/ })).toBeVisible();
+  // The old-style link moved the selection and position into the fragment.
+  await expect(page).toHaveURL(/\?y=2023[^#]*#sel=/);
   await panel.getByRole("button", { name: "Close details" }).click();
   await expect(panel).toBeHidden();
 });
@@ -83,7 +85,8 @@ test("clicking the map selects the polling place under the cursor", async ({ pag
   await expect(page.getByTestId("hover-tooltip")).toBeVisible();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 60);
   await expect(page.getByTestId("details-panel")).toBeVisible();
-  await expect(page).toHaveURL(/sel=/);
+  // Selection lives in the fragment, so analytics doesn't count a new page.
+  await expect(page).toHaveURL(/#sel=/);
 });
 
 test("compares electorate (candidate) votes with party votes", async ({ page }) => {

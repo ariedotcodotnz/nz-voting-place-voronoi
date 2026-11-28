@@ -103,5 +103,11 @@ describe("URL sync", () => {
     });
     expect(useAtlas.getState().year).toBe(2014);
     expect(useAtlas.getState().flyTo).toMatchObject({ lat: -41.2865, lng: 174.7762, zoom: 12.5 });
+    // The position now lives in the fragment; editing it re-applies too.
+    window.history.replaceState(null, "", "/?y=2014#v=-36.84850,174.76330,11.00");
+    act(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(useAtlas.getState().flyTo).toMatchObject({ lat: -36.8485, lng: 174.7633, zoom: 11 });
   });
 });

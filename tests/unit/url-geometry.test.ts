@@ -12,6 +12,26 @@ describe("URL state", () => {
   it("omits defaults", () => {
     expect(serialiseUrlState(DEFAULT_URL_STATE)).toBe("");
   });
+  it("keeps the map position and selection in the fragment, settings in the query", () => {
+    const s = { ...DEFAULT_URL_STATE, year: 2023, mode: "swing" as const, selected: "175701-592040", view: { lat: -41.2865, lng: 174.7762, zoom: 12.5 } };
+    expect(serialiseUrlState(s)).toBe("?y=2023&m=swing#sel=175701-592040&v=-41.2865,174.7762,12.50");
+    // Panning or selecting changes only the fragment.
+    expect(serialiseUrlState({ ...s, selected: null, view: { lat: -36.85, lng: 174.76, zoom: 11 } }).split("#")[0]).toBe("?y=2023&m=swing");
+    expect(serialiseUrlState({ ...DEFAULT_URL_STATE, view: { lat: -41, lng: 174, zoom: 5 } })).toBe("#v=-41.0000,174.0000,5.00");
+  });
+  it("reads older links that kept the position and selection in the query", () => {
+    const p = parseUrlState("?y=2023&sel=175701-592040&v=-41.2865,174.7762,14");
+    expect(p.year).toBe(2023);
+    expect(p.selected).toBe("175701-592040");
+    expect(p.view).toEqual({ lat: -41.2865, lng: 174.7762, zoom: 14 });
+  });
+  it("prefers the fragment, and ignores settings placed there", () => {
+    const p = parseUrlState("?y=2023&sel=111-222&v=-41,174,6#sel=333-444&v=-36.8,174.7,12&m=swing");
+    expect(p.selected).toBe("333-444");
+    expect(p.view).toEqual({ lat: -36.8, lng: 174.7, zoom: 12 });
+    expect(p.mode).toBe("winner");
+    expect(parseUrlState("#sel=%3Cimg%3E&v=1,2").selected).toBeNull();
+  });
   it("sanitises hostile or malformed input", () => {
     const p = parseUrlState("?m=<script>&p=../../etc&y=abc&v=1,2&bo=a:b:c,x:<y>&sel=%3Cimg%3E");
     expect(p.mode).toBe("winner");

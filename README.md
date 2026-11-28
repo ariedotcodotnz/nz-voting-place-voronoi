@@ -65,7 +65,7 @@ npm run videos        # social-media timeline videos (after npm run build; see "
 - **Search** covers polling places, suburbs, electorates, regions and cities, from a local index with no paid Google Places calls.
 - **Place names on top:** town, suburb, city and region names are drawn by deck.gl *above* the coloured overlay, with collisions removed (cities first, then busier suburbs) and more names appearing as you zoom in. Google's own suburb and town names, which sit underneath the overlay, are hidden while this is on so names aren't doubled. Street names stay on the basemap underneath. The setting can be turned off.
 - **Settings:** boundary method, vote type (all, election day, advance), overlay opacity, place names on top, approximate electorate outlines, and looping.
-- **URL:** the election, mode, parties, blocs, map position and selection are all kept in the URL, so every view can be shared.
+- **URL:** the election, mode, parties, blocs, map position and selection are all kept in the URL, so every view can be shared. Settings are in the query string; the map position and selection are in the `#fragment` (e.g. `/?y=2023&m=swing#sel=…&v=-41.29,174.78,12.00`), because analytics counts every query-string change as a new page view. Older links with `sel` and `v` in the query still work.
 
 ---
 
@@ -225,7 +225,7 @@ Set `NEXT_PUBLIC_CLARITY_PROJECT_ID` to your Clarity project ID (Clarity → you
 
 - The processed data in `public/data/` is committed, so Pages does not need Python. Re-run `npm run data` locally and commit whenever `data/` changes.
 - `public/_headers` gives hashed data and `_next/static` assets a one-year `immutable` cache. `data/manifest.json` (which points to the current files) is revalidated on every load.
-- It is a single-page static app, and all state lives in query parameters, so deep links such as `/?y=2014&m=swing&ref=2011&v=-41.29,174.78,12` work from any static host without rewrites.
+- It is a single-page static app, and all state lives in the URL (query parameters, plus the map position and selection in the fragment), so deep links such as `/?y=2014&m=swing&ref=2011#v=-41.29,174.78,12` work from any static host without rewrites.
 - Local preview of the production build: `npm run build && npm run preview` (http://localhost:3000).
 
 ---

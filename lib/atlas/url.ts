@@ -75,8 +75,26 @@ function id(v: string | null, fallback: string): string {
   return v && ID_RE.test(v) ? v : fallback;
 }
 
-export function parseUrlState(search: string): UrlState {
-  const q = new URLSearchParams(search);
+/**
+ * The map position and the selection change constantly while someone explores,
+ * so they are kept in the #fragment. Microsoft Clarity starts a new page view
+ * (and re-captures the page) whenever the path or query string changes, but
+ * ignores the fragment; with these in the query, one visit was recorded as
+ * dozens of "pages". Settings, which change rarely, stay in the query string.
+ */
+const FRAGMENT_KEYS: ReadonlySet<string> = new Set(["sel", "v"]);
+
+/**
+ * Parses "?query", "?query#fragment" or "#fragment" (e.g. `location.search +
+ * location.hash`). Older links that kept `sel` and `v` in the query still
+ * work; the fragment wins when both have them.
+ */
+export function parseUrlState(url: string): UrlState {
+  const at = url.indexOf("#");
+  const q = new URLSearchParams(at < 0 ? url : url.slice(0, at));
+  if (at >= 0) {
+    for (const [k, v] of new URLSearchParams(url.slice(at + 1))) if (FRAGMENT_KEYS.has(k)) q.set(k, v);
+  }
   const d = DEFAULT_URL_STATE;
   let view: UrlState["view"] = null;
   const vs = q.get("v");
@@ -120,7 +138,8 @@ export function parseUrlState(search: string): UrlState {
   };
 }
 
-/** Serialise only non-default values, in a stable order. */
+/** Serialise only non-default values, in a stable order, as "?query#fragment"
+ *  (either part left out when empty). */
 export function serialiseUrlState(s: UrlState): string {
   const d = DEFAULT_URL_STATE;
   const q = new URLSearchParams();
@@ -145,9 +164,12 @@ export function serialiseUrlState(s: UrlState): string {
   if (bo) q.set("bo", bo);
   if (s.swingTarget.kind !== d.swingTarget.kind || s.swingTarget.id !== d.swingTarget.id) q.set("st", `${s.swingTarget.kind === "party" ? "p" : "b"}:${s.swingTarget.id}`);
   if (s.circleSize !== d.circleSize) q.set("cs", s.circleSize);
-  if (s.selected) q.set("sel", s.selected);
   if (s.electorates) q.set("el", "1");
-  if (s.view) q.set("v", `${s.view.lat.toFixed(4)},${s.view.lng.toFixed(4)},${s.view.zoom.toFixed(2)}`);
-  const str = q.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
-  return str ? `?${str}` : "";
+  const f = new URLSearchParams();
+  if (s.selected) f.set("sel", s.selected);
+  if (s.view) f.set("v", `${s.view.lat.toFixed(4)},${s.view.lng.toFixed(4)},${s.view.zoom.toFixed(2)}`);
+  const str = (p: URLSearchParams) => p.toString().replace(/%2C/g, ",").replace(/%3A/g, ":");
+  const query = str(q);
+  const fragment = str(f);
+  return `${query ? `?${query}` : ""}${fragment ? `#${fragment}` : ""}`;
 }
