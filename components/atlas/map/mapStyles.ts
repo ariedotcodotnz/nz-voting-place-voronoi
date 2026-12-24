@@ -22,8 +22,12 @@ const MUTED_ROADMAP: google.maps.MapTypeStyle[] = [
 
 /** Google's own town and suburb names sit underneath the election overlay.
  *  When the atlas draws its own place names on top, those are hidden so the
- *  same name is not shown twice at slightly different positions. */
+ *  same name is not shown twice at slightly different positions. Country and
+ *  state/region names go too: at the whole-country view Google's large "New
+ *  Zealand" showed through the overlay across the atlas's region names. */
 const HIDE_PLACE_NAMES: google.maps.MapTypeStyle[] = [
+  { featureType: "administrative.country", elementType: "labels", stylers: [{ visibility: "off" }] },
+  { featureType: "administrative.province", elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "administrative.locality", elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "administrative.neighborhood", elementType: "labels", stylers: [{ visibility: "off" }] },
 ];
