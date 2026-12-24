@@ -78,7 +78,8 @@ export function SearchBox({ manifest }: { manifest: Manifest }) {
           />
         </div>
         {open && query.trim().length >= 2 && (
-          <CommandList className="absolute top-full right-0 left-0 z-30 mt-1 max-h-[min(60vh,420px)] rounded-lg border border-rule bg-paper shadow-elev">
+          // On phones the results use the full screen width, not just the title block's.
+          <CommandList className="absolute top-full right-0 left-0 z-30 mt-1 max-h-[min(60vh,420px)] rounded-lg border border-rule bg-paper shadow-elev max-sm:right-auto max-sm:-left-3.5 max-sm:w-[calc(100vw-1.5rem)]">
             {!index && <div className="px-3 py-2 text-[13px] text-ink-3">Loading search index…</div>}
             {results && <CommandEmpty>Nothing found for “{query}”.</CommandEmpty>}
             {results && results.places.length > 0 && (
@@ -86,11 +87,13 @@ export function SearchBox({ manifest }: { manifest: Manifest }) {
                 {results.places.map((p) => (
                   <CommandItem key={p[0]} value={`place-${p[0]}`} onSelect={() => go("place", p)}>
                     <MapPin className="size-4 text-ink-3" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate">
-                      {p[1]}
-                      <span className="text-ink-3"> {p[2]}</span>
+                    {/* Name and locality on separate lines: over a hundred names
+                        (e.g. school halls) are shared by more than one place. */}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{p[1]}</span>
+                      {p[2] && <span className="block truncate text-[11.5px] text-ink-3">{p[2]}</span>}
                     </span>
-                    <span className="text-[11px] text-ink-3">{p[5].length === 1 ? p[5][0] : `${p[5][0]}–${String(p[5][p[5].length - 1]).slice(2)}`}</span>
+                    <span className="shrink-0 text-[11px] text-ink-3">{p[5].length === 1 ? p[5][0] : `${p[5][0]}–${String(p[5][p[5].length - 1]).slice(2)}`}</span>
                   </CommandItem>
                 ))}
               </CommandGroup>
