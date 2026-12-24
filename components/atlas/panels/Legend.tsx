@@ -159,7 +159,7 @@ export function Legend({ manifest }: { manifest: Manifest }) {
   const circleTitle = circleSize === "equal" ? "Leading party, one equal dot per polling place" : `${partyLabel(manifest, party)}${circlesB ? ` and ${partyLabel(manifest, circlesB)}` : ""} ${circleSize === "votes" ? "votes" : "vote share"} (circle area)`;
   const title = enc.legend.kind === "circles" ? circleTitle : "title" in enc.legend ? enc.legend.title : MODE_META[mode].label;
   return (
-    <section aria-label="Map legend" className="panel pointer-events-auto w-full shrink-0 p-3 sm:w-[268px]" data-testid="legend">
+    <section aria-label="Map legend" className="panel pointer-events-auto w-full shrink-0 p-3 sm:w-[268px] sm:self-start @3xl:self-auto" data-testid="legend">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-start justify-between gap-2 text-left">
         <span className="text-[13px] leading-snug font-semibold text-ink">{title}</span>
         <ChevronDown className={cn("mt-0.5 size-4 shrink-0 text-ink-3 transition-transform", !open && "-rotate-90")} aria-hidden />

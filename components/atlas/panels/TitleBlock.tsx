@@ -12,7 +12,7 @@ export function TitleBlock({ manifest }: { manifest: Manifest }) {
   const set = useAtlas((s) => s.set);
   const el = manifest.elections.find((e) => e.year === year);
   return (
-    <header className="panel pointer-events-auto w-[min(340px,calc(100vw-1.5rem))] shrink-0 p-3.5 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1">
+    <header className="panel pointer-events-auto w-[min(340px,calc(100vw-1.5rem))] shrink-0 p-3.5 sm:max-md:w-[272px] max-sm:w-auto max-sm:min-w-0 max-sm:flex-1">
       <div className="flex items-baseline justify-between gap-3">
         <h1 className="text-[17px] leading-tight font-bold tracking-[-0.015em] text-ink">{SITE_NAME}</h1>
         <button type="button" onClick={() => set({ panel: "method" })} className="shrink-0 text-[12.5px] text-ink-2 underline decoration-rule underline-offset-[3px] hover:text-ink hover:decoration-ink">

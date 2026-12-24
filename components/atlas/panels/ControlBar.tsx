@@ -66,7 +66,7 @@ function BasemapSwitch() {
       options={[
         { value: "roadmap", label: <><MapIcon className="size-3.5" aria-hidden /><span>Map</span></>, title: "Google roadmap" },
         { value: "satellite", label: <><Satellite className="size-3.5" aria-hidden /><span>Satellite</span></>, title: "Google satellite imagery" },
-        { value: "hybrid", label: <><Layers className="size-3.5" aria-hidden /><span className="max-lg:sr-only">Hybrid</span></>, title: "Satellite with labels" },
+        { value: "hybrid", label: <><Layers className="size-3.5" aria-hidden /><span>Hybrid</span></>, title: "Satellite with labels" },
       ]}
     />
   );
@@ -323,12 +323,14 @@ export function GeneralSettings({ manifest }: { manifest: Manifest }) {
 
 export function ControlBar({ manifest }: { manifest: Manifest }) {
   return (
-    <div className="pointer-events-auto flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2">
+    <div className="pointer-events-auto flex max-w-full flex-col items-end gap-2">
       <div className="panel flex items-center gap-1.5 p-1.5">
         <div className="max-sm:hidden">
           <ModeSwitch />
         </div>
-        <div className="max-md:hidden">
+        {/* Below lg the basemap switch moves into the settings popover, so
+            the bar fits beside the title block on tablets. */}
+        <div className="max-lg:hidden">
           <BasemapSwitch />
         </div>
         <Popover>
@@ -338,6 +340,10 @@ export function ControlBar({ manifest }: { manifest: Manifest }) {
             </button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-[340px]">
+            <div className="mb-4 flex flex-col gap-1.5 lg:hidden">
+              <FieldLabel>Basemap</FieldLabel>
+              <BasemapSwitch />
+            </div>
             <GeneralSettings manifest={manifest} />
           </PopoverContent>
         </Popover>
@@ -361,7 +367,7 @@ export function ControlBar({ manifest }: { manifest: Manifest }) {
           </SheetContent>
         </Sheet>
       </div>
-      <div className="panel flex max-w-[min(760px,calc(100vw-1.5rem))] flex-wrap items-center gap-2 p-2 max-sm:hidden" data-testid="mode-options">
+      <div className="panel flex max-w-[min(760px,100%)] flex-wrap items-center gap-2 p-2 max-sm:hidden" data-testid="mode-options">
         <VoteKindSwitch manifest={manifest} />
         <ModeOptions manifest={manifest} />
       </div>

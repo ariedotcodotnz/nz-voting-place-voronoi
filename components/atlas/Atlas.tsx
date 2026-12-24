@@ -95,17 +95,25 @@ function AtlasShell({ manifest }: { manifest: Manifest }) {
       <div className="pointer-events-none absolute inset-0 flex flex-col">
         <div className="flex items-start justify-between gap-3 p-3 sm:p-4">
           <TitleBlock manifest={manifest} />
-          <div ref={controls}>
+          <div ref={controls} className="min-w-0">
             <ControlBar manifest={manifest} />
           </div>
         </div>
         <div className="min-h-0 flex-1" />
         <NoDataNotice manifest={manifest} />
         <LoadErrorNotice />
-        <div className={cn("flex flex-col items-stretch gap-2 p-3 sm:flex-row sm:items-end sm:p-4", selected && "sm:pr-[412px]")}>
-          <Legend manifest={manifest} />
-          <Timeline manifest={manifest} />
-          <MapButtons manifest={manifest} />
+        {/* Laid out by the room left beside the details panel, not by the
+            screen width: with a place open on a laptop or tablet the legend
+            goes above the timeline instead of squeezing it. The bottom
+            padding keeps Google's logo, which must stay visible, uncovered. */}
+        <div className={cn("@container px-3 pt-3 pb-7 sm:px-4 sm:pt-4", selected && "sm:pr-[412px]")}>
+          <div className="flex flex-col items-stretch gap-2 @3xl:flex-row @3xl:items-end">
+            <Legend manifest={manifest} />
+            <div className="flex min-w-0 flex-1 items-end gap-2">
+              <Timeline manifest={manifest} />
+              <MapButtons manifest={manifest} />
+            </div>
+          </div>
         </div>
       </div>
       <DetailsPanel manifest={manifest} />
